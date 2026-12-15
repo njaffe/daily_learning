@@ -1,0 +1,169 @@
+# Source registry. Each entry becomes a row in `sources` (synced on every ingest).
+#
+#   key:      stable slug, never rename (mentions point at it)
+#   adapter:  rss | arxiv | hf_daily_papers   (more in later phases: imap, hn, reddit, bluesky, x)
+#   kind:     newsletter | blog | papers | discussion | social
+#   trust:    0..1, how much a mention from this source counts toward ranking
+#   enabled:  false to stop fetching without losing history
+#   options:  adapter-specific settings
+#
+# RSS options:
+#   url:            feed URL
+#   self_item:      the post itself is a feed item (true for essays/blogs, false for link digests)
+#   extract_links:  turn outbound links in the post into mentions (default: true for newsletters)
+#   max_age_days:   ignore entries older than this (keeps the first fetch from pulling years of history)
+#
+# Newsletters without a usable RSS feed (The Batch, AlphaSignal, TLDR AI's full content, ...)
+# arrive in Phase 2 through the IMAP adapter.
+
+sources:
+  # ---- Papers ----------------------------------------------------------------
+  - key: arxiv
+    name: arXiv
+    adapter: arxiv
+    kind: papers
+    trust: 0.2   # arXiv listing alone is not a signal; everything new shows up here
+    options:
+      categories: [cs.LG, cs.CL, cs.AI, cs.CV, stat.ML]
+      announce_types: [new, cross]
+
+  - key: hf-daily-papers
+    name: Hugging Face Daily Papers
+    adapter: hf_daily_papers
+    kind: papers
+    trust: 0.7
+    options:
+      backfill_days: 7
+
+  # ---- Newsletters (RSS) -----------------------------------------------------
+  # AINews (the best X/Twitter proxy: it summarizes AI Twitter, Reddit and Discord daily) now
+  # publishes inside the Latent Space feed below. Its old standalone feed stopped updating
+  # in Sept 2026; kept disabled in case it comes back.
+  - key: ainews
+    name: AINews (smol.ai)
+    adapter: rss
+    kind: newsletter
+    trust: 0.8
+    enabled: false
+    options:
+      url: https://news.smol.ai/rss.xml
+      self_item: false
+      max_age_days: 14
+
+  - key: import-ai
+    name: Import AI
+    adapter: rss
+    kind: newsletter
+    trust: 0.8
+    options:
+      url: https://importai.substack.com/feed
+
+  - key: interconnects
+    name: Interconnects
+    adapter: rss
+    kind: newsletter
+    trust: 0.8
+    options:
+      url: https://www.interconnects.ai/feed
+
+  - key: ahead-of-ai
+    name: Ahead of AI (Sebastian Raschka)
+    adapter: rss
+    kind: newsletter
+    trust: 0.8
+    options:
+      url: https://magazine.sebastianraschka.com/feed
+
+  - key: latent-space
+    name: Latent Space + AINews
+    adapter: rss
+    kind: newsletter
+    trust: 0.8
+    options:
+      url: https://www.latent.space/feed
+      # AINews issues are link digests; podcast/essay posts are items in their own right.
+      self_item_skip_title: '^\[AINews\]'
+
+  - key: last-week-in-ai
+    name: Last Week in AI
+    adapter: rss
+    kind: newsletter
+    trust: 0.6
+    options:
+      url: https://lastweekin.ai/feed
+      self_item: false
+
+  - key: the-sequence
+    name: The Sequence
+    adapter: rss
+    kind: newsletter
+    trust: 0.5
+    options:
+      url: https://thesequence.substack.com/feed
+
+  - key: bens-bites
+    name: Ben's Bites
+    adapter: rss
+    kind: newsletter
+    trust: 0.5
+    options:
+      url: https://www.bensbites.com/feed
+      self_item: false
+
+  - key: the-gradient
+    name: The Gradient
+    adapter: rss
+    kind: newsletter
+    trust: 0.6
+    options:
+      url: https://thegradient.pub/rss/
+
+  # ---- Blogs / primary sources -----------------------------------------------
+  - key: simon-willison
+    name: Simon Willison
+    adapter: rss
+    kind: blog
+    trust: 0.7
+    options:
+      url: https://simonwillison.net/atom/everything/
+      extract_links: true
+
+  - key: openai-news
+    name: OpenAI News
+    adapter: rss
+    kind: blog
+    trust: 0.6
+    options:
+      url: https://openai.com/news/rss.xml
+
+  - key: deepmind-blog
+    name: Google DeepMind Blog
+    adapter: rss
+    kind: blog
+    trust: 0.6
+    options:
+      url: https://deepmind.google/blog/rss.xml
+
+  - key: google-research
+    name: Google Research Blog
+    adapter: rss
+    kind: blog
+    trust: 0.5
+    options:
+      url: https://research.google/blog/rss/
+
+  - key: hf-blog
+    name: Hugging Face Blog
+    adapter: rss
+    kind: blog
+    trust: 0.5
+    options:
+      url: https://huggingface.co/blog/feed.xml
+
+  - key: bair-blog
+    name: BAIR Blog
+    adapter: rss
+    kind: blog
+    trust: 0.5
+    options:
+      url: https://bair.berkeley.edu/blog/feed.xml

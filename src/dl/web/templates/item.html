@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set it = d.item %}
+{% block title %}{{ it.title or it.canonical_id }} · daily_learning{% endblock %}
+{% block content %}
+<article class="detail">
+  <p><a href="javascript:history.back()" class="muted">← back</a></p>
+  <div class="card-head">
+    <span class="kind kind-{{ it.kind }}">{{ it.kind }}</span>
+    <h1>{{ it.title or it.url or it.canonical_id }}</h1>
+  </div>
+  <p class="muted">
+    {% if it.url %}<a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.url }}</a> · {% endif %}
+    <code>{{ it.canonical_id }}</code>
+    {% if it.published_at %} · published {{ it.published_at.date() }}{% endif %}
+    · first seen {{ it.first_seen_at | ago }}
+  </p>
+  {% if it.authors %}<p class="authors">{{ it.authors | join(', ') }}</p>{% endif %}
+
+  {% if d.outgoing or d.incoming %}
+  <section class="links">
+    {% for rel, other in d.outgoing %}
+    <a class="badge code" href="/items/{{ other.id }}">{{ rel }} → {{ other.title or other.canonical_id }}</a>
+    {% endfor %}
+    {% for rel, other in d.incoming %}
+    <a class="badge" href="/items/{{ other.id }}">{{ rel }} of ← {{ other.title or other.canonical_id }}</a>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if it.summary %}
+  <section>
+    <h2>{{ 'Abstract' if it.kind == 'paper' else 'Summary' }}</h2>
+    <p class="summary">{{ it.summary }}</p>
+  </section>
+  {% endif %}
+  {% if it.meta.get('hf_ai_summary') %}
+  <section><h2>HF one-liner</h2><p>{{ it.meta['hf_ai_summary'] }}</p></section>
+  {% endif %}
+
+  <section>
+    <h2>Mentions ({{ d.mentions | length }})</h2>
+    {% for m, src, raw in d.mentions %}
+    <div class="mention">
+      <div><strong>{{ src.name }}</strong>
+        <span class="muted">· {{ m.role }} · {{ m.mentioned_at | ago }}
+        {% if raw.url and m.role == 'link' %}· in <a href="{{ raw.url }}" target="_blank" rel="noopener">{{ raw.title or 'post' }}</a>{% endif %}</span>
+      </div>
+      {% if m.context %}<p class="blurb">{{ m.context }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if it.meta %}
+  <details>
+    <summary>Metadata</summary>
+    <dl class="meta">
+      {% for k, v in it.meta | dictsort %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+    </dl>
+  </details>
+  {% endif %}
+</article>
+{% endblock %}

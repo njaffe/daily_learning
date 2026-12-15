@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="filters" hx-get="/" hx-select="#results" hx-target="#results" hx-swap="outerHTML"
+      hx-push-url="true" hx-trigger="change, input changed delay:350ms from:input[name=q], submit">
+  <input type="search" name="q" value="{{ f.q }}" placeholder="Search titles and abstracts…" autofocus>
+  <select name="kind" aria-label="Kind">
+    <option value="">All kinds</option>
+    {% for k in kinds %}<option value="{{ k }}" {{ 'selected' if f.kind == k }}>{{ k }}</option>{% endfor %}
+  </select>
+  <select name="source" aria-label="Source">
+    <option value="">All sources</option>
+    {% for s in sources %}<option value="{{ s.key }}" {{ 'selected' if f.source == s.key }}>{{ s.name }}</option>{% endfor %}
+  </select>
+  <select name="days" aria-label="Window">
+    {% for d, label in [(1, "24h"), (3, "3 days"), (7, "Week"), (30, "Month"), (365, "Year")] %}
+    <option value="{{ d }}" {{ 'selected' if f.days == d }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="min_sources" aria-label="Minimum sources">
+    {% for n in [1, 2, 3, 5] %}
+    <option value="{{ n }}" {{ 'selected' if f.min_sources == n }}>{{ n }}+ source{{ 's' if n > 1 }}</option>
+    {% endfor %}
+  </select>
+  <select name="sort" aria-label="Sort">
+    {% for v, label in [("signal", "Signal"), ("recent", "Recent"), ("upvotes", "HF upvotes"), ("relevance", "Search relevance")] %}
+    <option value="{{ v }}" {{ 'selected' if f.sort == v }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="scope" aria-label="Scope" title="Raw arXiv listings are every paper published; curated hides papers nobody else has mentioned.">
+    <option value="curated" {{ 'selected' if f.hide_arxiv_only }}>Curated</option>
+    <option value="all" {{ 'selected' if not f.hide_arxiv_only }}>Incl. raw arXiv</option>
+  </select>
+  <label class="check"><input type="checkbox" name="has_code" value="true" {{ 'checked' if f.has_code }}> Has code</label>
+</form>
+
+<div id="results">
+  {% include "_results.html" %}
+</div>
+{% endblock %}

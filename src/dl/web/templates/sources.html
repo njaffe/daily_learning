@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Sources · daily_learning{% endblock %}
+{% block content %}
+<h1>Sources</h1>
+<p class="muted">
+  Last {{ days }} days. <strong>Unique</strong> is the share of a source's items that no other
+  source mentioned. A newsletter with a low unique share mostly repeats the others, which makes it
+  a candidate to unsubscribe from.
+</p>
+<div class="table-wrap">
+<table class="sources">
+  <thead>
+    <tr><th>Source</th><th>Kind</th><th>Trust</th><th>Docs</th><th>Mentions</th><th>Items</th><th>Unique</th><th>Last fetch</th></tr>
+  </thead>
+  <tbody>
+  {% for st in stats %}
+    <tr class="{{ '' if st.source.enabled else 'disabled' }}">
+      <td><a href="/?source={{ st.source.key }}&days={{ days }}">{{ st.source.name }}</a>
+        {% if not st.source.enabled %}<span class="muted">(disabled)</span>{% endif %}
+        {% if st.source.last_error %}<div class="error" title="{{ st.source.last_error }}">last run failed</div>{% endif %}
+      </td>
+      <td>{{ st.source.kind }}</td>
+      <td>{{ '%.1f' | format(st.source.trust) }}</td>
+      <td>{{ st.docs }}</td>
+      <td>{{ st.mentions }}</td>
+      <td>{{ st.items }}</td>
+      <td>{{ st.unique_items }} <span class="muted">({{ '%.0f' | format(st.unique_pct) }}%)</span></td>
+      <td class="muted">{{ st.source.last_fetched_at | ago }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

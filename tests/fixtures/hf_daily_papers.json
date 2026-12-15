@@ -1,0 +1,231 @@
+[
+ {
+  "paper": {
+   "id": "2610.30524",
+   "authors": [
+    {
+     "_id": "6adf8497a5efa215400a76d5",
+     "name": "Zhipeng Cao",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76d6",
+     "name": "Peiyang Song",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76d7",
+     "name": "Nikolaus Vertovec",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76d8",
+     "name": "Weiru Cui",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76d9",
+     "name": "Zhihao Yang",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76da",
+     "name": "Mingkang Liu",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76db",
+     "name": "Luxia Lin",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76dc",
+     "name": "Bai Xue",
+     "hidden": false
+    },
+    {
+     "_id": "6adf8497a5efa215400a76dd",
+     "name": "Alessandro Abate",
+     "hidden": false
+    }
+   ],
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/649c5cf5c1ae48cf4d7dda34/C9dzKu_Pi4Mbq83iwNjKB.png"
+   ],
+   "publishedAt": "2026-10-21T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-10-26T00:00:00.000Z",
+   "title": "LLM2Cert: LLM Synthesis of Certificates with SMT/Lean Verification",
+   "submittedOnDailyBy": {
+    "_id": "649c5cf5c1ae48cf4d7dda34",
+    "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/649c5cf5c1ae48cf4d7dda34/veZLUgYCK0hGPNkexZe9A.jpeg",
+    "isPro": false,
+    "fullname": "Peiyang Song",
+    "user": "p-song1",
+    "type": "user",
+    "name": "p-song1"
+   },
+   "summary": "Lyapunov functions and barrier certificates give state-space guarantees of stability and safety, but synthesizing and verifying them---especially for nonlinear, high-dimensional systems---remains an open challenge. Existing pipelines verify candidates with numerical solvers (sum-of-squares programs), interval methods, or satisfiability-modulo-theories (SMT) solvers, which often require relaxations, are conservative, or scale poorly with model dimension and nonlinearity. These limitations have also shaped benchmark design: standard test suites are dominated by low-dimensional polynomial systems chosen to suit what solvers can handle rather than what engineering applications require. We address both sides of this challenge. First, we introduce DynaCertBench, a benchmark of 105 instances: 80 non-redundant systems curated from the literature, extended with high-dimensional and control-constrained variants and new nonlinearly coupled systems, comprehensively spanning stability, region-of-attraction, forward-invariance, and safety tasks. Second, we present LLM2Cert, an LLM-driven framework that synthesizes candidate certificates and verifies them against their proof obligations: each obligation is routed to an SMT solver or directly to the Lean Proof-Repair agent. On DynaCertBench, LLM2Cert verifies 81 of 105 instances (77.1%), a 17.1 percentage point improvement over one-shot proposal without feedback. On the 81 fixed certificates, LLM2Cert verifies 22 that All-SMT leaves unresolved. Code and data are available at https://github.com/FormalCert-AI/llm2cert.",
+   "upvotes": 1,
+   "discussionId": "6adf8497a5efa215400a76de",
+   "projectPage": "https://formalcert-ai.github.io/llm2cert/",
+   "githubRepo": "https://github.com/FormalCert-AI/llm2cert",
+   "githubRepoAddedBy": "user",
+   "ai_summary": "A benchmark of nonlinear dynamical systems and an LLM-driven framework that synthesizes and verifies stability and safety certificates via SMT solvers and proof repair agents achieve substantial verification improvements.",
+   "ai_keywords": [
+    "Lyapunov functions",
+    "barrier certificates",
+    "sum-of-squares",
+    "SMT solver",
+    "DynaCertBench",
+    "LLM2Cert",
+    "Lean Proof-Repair"
+   ],
+   "ai_summary_model": "thinkingmachines/Inkling-Small",
+   "organization": {
+    "_id": "691d9a1012cc4d473e1c862f",
+    "name": "CarnegieMellonU",
+    "fullname": "Carnegie Mellon University",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e396f2b5bb631e9b2fac9a/6I146aJvxxlRCEbYFFAeQ.png"
+   }
+  },
+  "publishedAt": "2026-10-20T20:00:00.000Z",
+  "title": "LLM2Cert: LLM Synthesis of Certificates with SMT/Lean Verification",
+  "summary": "Lyapunov functions and barrier certificates give state-space guarantees of stability and safety, but synthesizing and verifying them---especially for nonlinear, high-dimensional systems---remains an open challenge. Existing pipelines verify candidates with numerical solvers (sum-of-squares programs), interval methods, or satisfiability-modulo-theories (SMT) solvers, which often require relaxations, are conservative, or scale poorly with model dimension and nonlinearity. These limitations have also shaped benchmark design: standard test suites are dominated by low-dimensional polynomial systems chosen to suit what solvers can handle rather than what engineering applications require. We address both sides of this challenge. First, we introduce DynaCertBench, a benchmark of 105 instances: 80 non-redundant systems curated from the literature, extended with high-dimensional and control-constrained variants and new nonlinearly coupled systems, comprehensively spanning stability, region-of-attraction, forward-invariance, and safety tasks. Second, we present LLM2Cert, an LLM-driven framework that synthesizes candidate certificates and verifies them against their proof obligations: each obligation is routed to an SMT solver or directly to the Lean Proof-Repair agent. On DynaCertBench, LLM2Cert verifies 81 of 105 instances (77.1%), a 17.1 percentage point improvement over one-shot proposal without feedback. On the 81 fixed certificates, LLM2Cert verifies 22 that All-SMT leaves unresolved. Code and data are available at https://github.com/FormalCert-AI/llm2cert.",
+  "mediaUrls": [
+   "https://cdn-uploads.huggingface.co/production/uploads/649c5cf5c1ae48cf4d7dda34/C9dzKu_Pi4Mbq83iwNjKB.png"
+  ],
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2610.30524.png",
+  "numComments": 1,
+  "submittedBy": {
+   "_id": "649c5cf5c1ae48cf4d7dda34",
+   "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/649c5cf5c1ae48cf4d7dda34/veZLUgYCK0hGPNkexZe9A.jpeg",
+   "fullname": "Peiyang Song",
+   "name": "p-song1",
+   "type": "user",
+   "isPro": false,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 6,
+   "isUserFollowing": false
+  },
+  "organization": {
+   "_id": "691d9a1012cc4d473e1c862f",
+   "name": "CarnegieMellonU",
+   "fullname": "Carnegie Mellon University",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/68e396f2b5bb631e9b2fac9a/6I146aJvxxlRCEbYFFAeQ.png"
+  },
+  "isAuthorParticipating": false
+ },
+ {
+  "paper": {
+   "id": "2610.19589",
+   "authors": [
+    {
+     "_id": "6adf75f32c062a8c1911e1ce",
+     "name": "Zhongwei Xie",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1cf",
+     "name": "Xingsu Li",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d0",
+     "name": "Jingqiao Yu",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d1",
+     "name": "Zihao Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d2",
+     "name": "Hong ChiTat",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d3",
+     "name": "Zhaowei Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d4",
+     "name": "Weizhi Du",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d5",
+     "name": "Yuxuan Liu",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d6",
+     "name": "Huihao Jing",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d7",
+     "name": "Jiaxin Bai",
+     "hidden": false
+    },
+    {
+     "_id": "6adf75f32c062a8c1911e1d8",
+     "name": "Yangqiu Song",
+     "hidden": false
+    }
+   ],
+   "publishedAt": "2026-10-14T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-10-26T00:00:00.000Z",
+   "title": "JockeyBench: Evaluating LLM Agents on Horse-Racing Decision-Making",
+   "submittedOnDailyBy": {
+    "_id": "665cbf97f130c1313c8a66bf",
+    "avatarUrl": "/avatars/3bbebd177a3a4bcd7f971746728b461e.svg",
+    "isPro": true,
+    "fullname": "ZHONGWEI XIE",
+    "user": "zhongweixie",
+    "type": "user",
+    "name": "zhongweixie"
+   },
+   "summary": "Repeated event forecasting requires extracting predictive signals from noisy evidence and evaluating their value across successive decisions. We introduce JockeyBench, a benchmark and evaluation protocol that studies this problem through historical Japanese horse racing. The protocol combines time-gated evidence, priced tools, paired frozen-program controls, and two workflows: executing an LLM-written predictor or acquiring evidence for a fresh per-race LLM forecast. Evaluation separates forecast quality, benchmark-specific net utility, and retrospective betting returns and risk under fixed decision rules. Across 28 model--scaffold configurations on 324 races, paired tests identify seven revision gains and two declines after multiple-testing correction. Yet every configuration has negative mean profit under capped-Kelly settlement. In a four-model comparison, the reusable-program workflow has higher mean betting profit and lower research fees, although both workflows lose on average. Further diagnostics reveal that mean probability bias reverses on selected bets and that profitable individual runs can depend on concentrated returns. These findings motivate evaluating predictive competence, adaptation, resource use, and decision value separately when assessing agents for repeated event forecasting.",
+   "upvotes": 1,
+   "discussionId": "6adf75f32c062a8c1911e1d9",
+   "projectPage": "https://hkust-knowcomp.github.io/JockeyBench/",
+   "githubRepo": "https://github.com/HKUST-KnowComp/JockeyBench",
+   "githubRepoAddedBy": "user",
+   "ai_summary": "JockeyBench evaluates repeated event forecasting via Japanese horse racing, finding that reusable predictors improve efficiency but all configurations yield negative average betting returns.",
+   "ai_keywords": [
+    "JockeyBench",
+    "time-gated evidence",
+    "LLM-written predictor",
+    "per-race LLM forecast",
+    "capped-Kelly settlement",
+    "mean probability bias",
+    "repeated event forecasting"
+   ],
+   "ai_summary_model": "thinkingmachines/Inkling-Small",
+   "githubStars": 2
+  },
+  "publishedAt": "2026-10-13T20:00:00.000Z",
+  "title": "JockeyBench: Evaluating LLM Agents on Horse-Racing Decision-Making",
+  "summary": "Repeated event forecasting requires extracting predictive signals from noisy evidence and evaluating their value across successive decisions. We introduce JockeyBench, a benchmark and evaluation protocol that studies this problem through historical Japanese horse racing. The protocol combines time-gated evidence, priced tools, paired frozen-program controls, and two workflows: executing an LLM-written predictor or acquiring evidence for a fresh per-race LLM forecast. Evaluation separates forecast quality, benchmark-specific net utility, and retrospective betting returns and risk under fixed decision rules. Across 28 model--scaffold configurations on 324 races, paired tests identify seven revision gains and two declines after multiple-testing correction. Yet every configuration has negative mean profit under capped-Kelly settlement. In a four-model comparison, the reusable-program workflow has higher mean betting profit and lower research fees, although both workflows lose on average. Further diagnostics reveal that mean probability bias reverses on selected bets and that profitable individual runs can depend on concentrated returns. These findings motivate evaluating predictive competence, adaptation, resource use, and decision value separately when assessing agents for repeated event forecasting.",
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2610.19589.png",
+  "numComments": 1,
+  "submittedBy": {
+   "_id": "665cbf97f130c1313c8a66bf",
+   "avatarUrl": "/avatars/3bbebd177a3a4bcd7f971746728b461e.svg",
+   "fullname": "ZHONGWEI XIE",
+   "name": "zhongweixie",
+   "type": "user",
+   "isPro": true,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 4,
+   "isUserFollowing": false
+  },
+  "isAuthorParticipating": false
+ }
+]

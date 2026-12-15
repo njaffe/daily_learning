@@ -1,0 +1,36 @@
+{% if not rows and f.offset == 0 %}
+<p class="empty">Nothing matches. Try a wider window, fewer filters, or run <code>dl ingest</code>.</p>
+{% endif %}
+{% for r in rows %}
+{% set it = r.item %}
+<article class="card">
+  <div class="card-head">
+    <span class="kind kind-{{ it.kind }}">{{ it.kind }}</span>
+    <a class="title" href="/items/{{ it.id }}">{{ r.display_title }}</a>
+    {% if it.url %}<a class="ext" href="{{ it.url }}" target="_blank" rel="noopener" title="Open original">↗</a>{% endif %}
+  </div>
+  <div class="badges">
+    <span class="badge {{ 'hot' if r.n_sources >= 3 else '' }}" title="{{ r.source_names | join(', ') }}">
+      {{ r.n_sources }} source{{ 's' if r.n_sources != 1 }}
+    </span>
+    {% if it.meta.get('hf_upvotes') %}<span class="badge">▲ {{ it.meta['hf_upvotes'] }} HF</span>{% endif %}
+    {% if r.has_code %}<span class="badge code">code</span>{% endif %}
+    {% if it.meta.get('github_stars') %}<span class="badge">★ {{ it.meta['github_stars'] }}</span>{% endif %}
+    <span class="muted">{{ r.source_names | join(' · ') }}</span>
+    <span class="muted">· {{ r.last_seen | ago }}</span>
+  </div>
+  {% if it.kind == 'paper' and it.authors %}
+  <div class="authors muted">{{ it.authors[:4] | join(', ') }}{% if it.authors | length > 4 %} +{{ it.authors | length - 4 }}{% endif %}{% if it.meta.get('hf_organization') %} · {{ it.meta['hf_organization'] }}{% endif %}</div>
+  {% endif %}
+  {% if r.blurbs %}
+    {% for src, ctx in r.blurbs %}
+    <p class="blurb"><strong>{{ src }}:</strong> {{ ctx }}</p>
+    {% endfor %}
+  {% elif it.summary %}
+    <p class="blurb">{{ it.summary[:320] }}{% if it.summary | length > 320 %}…{% endif %}</p>
+  {% endif %}
+</article>
+{% endfor %}
+{% if next_url %}
+<button class="more" hx-get="{{ next_url }}" hx-target="this" hx-swap="outerHTML">Load more</button>
+{% endif %}
